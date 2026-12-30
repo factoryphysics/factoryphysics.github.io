@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory Physics</title>
+<meta name="description" content="เราแชร์ความรู้ทางวิศวกรรมอุตสาหการ และ data analysis เพื่อให้การทำงานในโรงงานของทุกคนมีประสิทธิภาพสูงสุด">
+<link rel="canonical" href="https://factoryphysics.github.io/">
+<link rel="icon" href="img/profile-2.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Factory Physics">
+<meta property="og:description" content="เราแชร์ความรู้ทางวิศวกรรมอุตสาหการ และ data analysis เพื่อให้การทำงานในโรงงานของทุกคนมีประสิทธิภาพสูงสุด">
+<meta property="og:url" content="https://factoryphysics.github.io/">
+<meta property="og:image" content="https://factoryphysics.github.io/img/a-oee.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@700&family=IBM+Plex+Sans+Thai+Looped:wght@400;600&display=swap">
+<style>
+/* All black, like the pixel scenes, so pictures and page are one surface. White line boxes come from the dialogue boxes in the art; yellow lives in the pictures and in the menu cursor, which is the one from the art. */
+:root{--z:1;--x:max(clamp(20px,4vw,64px),calc(50% - min(640px,max(520px,88vh))))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:#fff;color-scheme:dark;font:400 21px/1.75 "IBM Plex Sans Thai Looped","Noto Sans Thai",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0;font:inherit}ul,ol{list-style:none}
+a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.28em}
+:focus-visible{outline:4px solid currentColor;outline-offset:-8px}
+.b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,19em);gap:8px 40px;align-items:center;padding:clamp(30px,4.4vw,64px) var(--x)}
+.xl,.m{font-family:Anuphan,"Noto Sans Thai",sans-serif;font-weight:700}
+.xl{font-size:clamp(50px,8.5vw,140px);line-height:1.22;letter-spacing:-.045em}
+.m{font-size:clamp(34px,5vw,76px);line-height:1.28;letter-spacing:-.03em;text-wrap:balance}
+.nb{white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:0 clamp(18px,3vw,40px);padding:7px var(--x)}nav a{min-height:52px;display:inline-flex;align-items:center;text-decoration:none}nav{position:relative}nav a{padding-left:22px;color:#b9b9b9}nav a:hover,nav [aria-current]{color:#fff}
+#cur{position:absolute;left:0;top:0;width:9px;height:15px;pointer-events:none;transition:transform .16s steps(4,end)}#cur svg{display:block}
+@media(prefers-reduced-motion:reduce){#cur,#cur svg{transition:none;animation:none}}
+.top h1{min-width:max-content}@media(min-width:1100px){.top{gap:24px}.top h1{font-size:clamp(50px,8.1vw,140px)}}
+.top{padding-block:clamp(26px,3.4vw,50px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding-inline:var(--x)}
+.three section{border:2px solid #fff}.three img{display:block;width:100%;height:auto}.three section>div{padding:18px clamp(16px,1.9vw,28px) 26px}
+.three h2{font:700 clamp(38px,4.6vw,66px)/1.3 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.04em}.three section p{margin-top:4px}
+body{zoom:var(--z);min-height:calc(100svh/var(--z));display:flex;flex-direction:column}main{flex:1}
+footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wrap;gap:0 40px;align-items:center}footer .pick{padding-block:9px;font-weight:600}footer .pick::before{top:calc(50% - 10px)}footer .pick:focus-visible::before{background:#ffd447}@media(hover:hover){footer .pick:hover::before{background:#ffd447}}@media(max-width:480px){footer{gap:0 28px}footer b{width:100%}}footer b{font:700 26px/1.5 Anuphan,"Noto Sans Thai",sans-serif}
+.arts{padding:clamp(32px,4vw,52px) var(--x) 0}.arts li+li{margin-top:36px}.cv b{font-weight:600;display:block}.arts.cv li+li{margin-top:24px}.end{height:clamp(56px,7vw,96px)}
+.q{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:14px 40px;align-items:baseline;padding:clamp(52px,6.5vw,92px) var(--x) 0}
+.q h2,.t{font:700 30px/1.45 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.015em}
+.q li+li{margin-top:28px}.q li b{font-weight:600;display:block}.q .tight li+li{margin-top:16px}
+.pt{padding:clamp(48px,6vw,84px) var(--x) 0}.pt p{margin-top:14px;max-width:34em}
+[data-view]{display:none}[data-view].show{display:block}
+@media(max-width:820px){.b,.q{grid-template-columns:minmax(0,1fr)}body{font-size:20px}}
+@media(max-width:759px){.three{grid-template-columns:minmax(0,1fr)}.three h2{font-size:46px}}
+@media(max-width:1099px){.top{grid-template-columns:minmax(0,1fr)}}@media(max-width:400px){.xl{font-size:12.6vw}}
+@media(max-width:480px){nav{justify-content:space-between;gap:0 8px}nav a{font-size:18px;padding-left:0;min-height:58px;padding-bottom:12px}#cur{height:9px;width:15px}#cur svg{transform:rotate(-90deg) translate(3px,3px);animation:none}}
+.crs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:clamp(32px,4vw,52px) var(--x) 0}.crs section{border:2px solid #fff;padding:26px clamp(18px,2.2vw,32px) 30px}
+.crs h2{font:700 clamp(27px,2.9vw,40px)/1.3 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.025em}.crs p{margin-top:8px}
+@media(max-width:759px){.crs{grid-template-columns:minmax(0,1fr)}}
+.pick{position:relative;display:inline-block;padding-left:26px;text-decoration:none}.pick::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:20px;background:#6b6b6b;clip-path:polygon(0 0,33.3% 0,33.3% 20%,66.6% 20%,66.6% 40%,100% 40%,100% 60%,66.6% 60%,66.6% 80%,33.3% 80%,33.3% 100%,0 100%)}
+.pick.sel::before{background:#ffd447}.arts:not(.cv) li p{padding-left:26px}
+[data-view].show{animation:open .2s steps(3,end)}@keyframes open{from{opacity:0}}.wait{visibility:hidden}nav a:focus-visible,.pick:focus-visible{outline:0}
+@media(prefers-reduced-motion:reduce){[data-view].show,.pick.sel::before{animation:none}}
+.crs section{cursor:pointer}.crs button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;outline:0}
+.crs .on button,.crs button:focus-visible{color:#ffd447}
+.crs section>div{display:grid}.crs section>div>p{grid-area:1/1}.crs .soon{font-weight:600;color:#ffd447}.crs .open div>p:first-child{visibility:hidden}
+</style>
+</head>
+<body>
+<nav class="bk" aria-label="เมนูหลัก"><a href="#home" data-nav="home">หน้าแรก</a><a href="#articles" data-nav="articles">บทความ</a><a href="#courses" data-nav="courses">คอร์สเรียน</a><a href="#about" data-nav="about">เกี่ยวกับ</a><span id="cur" aria-hidden="true"><svg width="9" height="15" viewBox="0 0 3 5" shape-rendering="crispEdges" fill="#ffd447"><path d="M0 0h1v5h-1zM1 1h1v3h-1zM2 2h1v1h-1z"/></svg></span></nav>
+<main>
+<div data-view="home" class="show">
+<section class="b top"><h1 class="xl nb">Factory Physics</h1><p>เราแชร์ความรู้ทางวิศวกรรมอุตสาหการ และ data analysis เพื่อให้การทำงานในโรงงานของทุกคนมีประสิทธิภาพสูงสุด</p></section>
+<div class="three">
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-teach.png"><img src="img/s-teach.gif" width="1200" height="544" alt="ศาสตราจารย์ข้างกระดานกราฟพาเรโต แท่งสูงสุดเป็นสีเหลือง"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-teach">รับสอน</button></h2><p>สถิติ และการวิเคราะห์ข้อมูล</p></div></section>
+<div class="pane" id="p-teach" role="region" aria-label="รับสอน" hidden><p class="lead">สอนทีมในโรงงานให้อ่านข้อมูลของตัวเองออก และใช้มัน<span class="nb">ตัดสินใจได้เอง</span> โดยไม่ต้องรอคนมาวิเคราะห์ให้ทุกครั้ง</p>
+  <div class="can"><h3>สอนเรื่องอะไรได้บ้าง</h3><ul><li><b>Basic Data Analytics</b>จัดข้อมูลให้พร้อมใช้ สรุปเป็นตัวเลขที่ตอบคำถามได้ และรู้ว่าควรดูตรงไหนต่อ</li>
+  <li><b>สถิติด้วย Excel</b>แยกให้ออกว่าตัวเลขที่เปลี่ยนไปผิดปกติจริง หรือแค่แกว่งตามปกติ</li>
+  <li><b>Data Visualization</b>เลือกกราฟให้ตรงกับสิ่งที่อยากบอก ให้คนดูเข้าใจได้ทันที</li>
+  <li><b>Dashboard</b>เลือกตัวเลขที่ควรอยู่บนหน้าจอ และวางให้คนหน้างานดูแล้วเข้าใจ</li></ul></div>
+  <div class="how"><div><h3>สอนแบบไหน</h3><p>ปรับเนื้อหาตามพื้นฐานของคนเรียนและปัญหาที่เจออยู่ ถ้ามีข้อมูลของโรงงานที่เอามาใช้ได้ เราจะใช้ข้อมูลนั้นเป็นตัวอย่างในห้องเรียน คนเรียนจะได้เอากลับไปทำต่อได้เลย</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-design.png"><img src="img/s-design.gif" width="1200" height="544" alt="หน้าจอที่ต่อสายอ่านข้อมูลจากเครื่องจักร"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-design">รับออกแบบ</button></h2><p>software ที่ใช้ในโรงงาน</p></div></section>
+<div class="pane" id="p-design" role="region" aria-label="รับออกแบบ" hidden><p class="lead">ออกแบบและพัฒนาโปรแกรมให้ตรงกับวิธีทำงานจริงของโรงงาน สำหรับงานที่ยังจดใส่กระดาษ หรืองานที่ Excel เริ่มเอาไม่อยู่</p>
+  <div class="can"><h3>ทำอะไรได้บ้าง</h3><ul><li><b>ระบบบันทึกข้อมูลหน้างาน</b>แทนการจดด้วยมือ เช่น เวลาเครื่องหยุด สาเหตุ จำนวนผลิต และของเสีย</li>
+  <li><b>Dashboard การผลิต</b>เห็นว่าวันนี้งานติดตรงไหน โดยไม่ต้องรอสรุปตอนสิ้นเดือน</li>
+  <li><b>รายงานอัตโนมัติ</b>รวมข้อมูลจากหลายไฟล์ แล้วออกเป็นรายงานหน้าตาเดิมทุกครั้ง</li>
+  <li><b>เครื่องมือช่วยวางแผน</b>ช่วยจัดลำดับงาน คน และเครื่อง ภายใต้ข้อจำกัดที่มี</li>
+  <li><b>AI สำหรับงานเอกสาร</b>ช่วยอ่าน แยกประเภท หรือดึงข้อมูลออกจากเอกสารจำนวนมาก</li></ul></div>
+  <div class="how"><div><h3>ทำงานยังไง</h3><p>เริ่มจากดูว่าตอนนี้ทำงานกันยังไง แล้วทำตัวต้นแบบเล็ก ๆ ให้ลองใช้กับไลน์เดียวก่อน ถ้าช่วยได้จริงจึงค่อยขยายไปส่วนอื่น</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-analyse.png"><img src="img/s-analyse.gif" width="1200" height="544" alt="กล่องงานเรียงเป็นรูประฆัง มีกล่องเหลืองหนึ่งใบอยู่นอกเส้นควบคุม"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-analyse">รับวิเคราะห์</button></h2><p>ข้อมูลทางสถิติ</p></div></section>
+<div class="pane" id="p-analyse" role="region" aria-label="รับวิเคราะห์" hidden><p class="lead">เอาข้อมูลที่โรงงานเก็บไว้อยู่แล้วมาหาคำตอบ ว่าปัญหาเกิดจากอะไร และควรแก้ตรงไหนก่อน</p>
+  <div class="can"><h3>ตอบคำถามแบบไหนได้บ้าง</h3><ul><li><b>เครื่องหยุดเพราะอะไรมากที่สุด</b>แยกเวลาที่เสียไปตามสาเหตุ เครื่อง และกะ</li>
+  <li><b>ของเสียเพิ่มขึ้นจริงไหม</b>ดูว่าเป็นความผิดปกติ หรือแค่แกว่งตามปกติของกระบวนการ</li>
+  <li><b>อะไรทำให้ของเสียเยอะ</b>เทียบระหว่างเครื่อง วัตถุดิบ ค่าที่ตั้ง หรือช่วงเวลา</li>
+  <li><b>งานไปติดอยู่ตรงไหน</b>หาคอขวด และดูว่าปรับจุดไหนแล้วทั้งระบบถึงจะดีขึ้น</li></ul></div>
+  <div class="how"><div><h3>จะได้อะไรกลับไป</h3><p>รายงานสรุปเป็นภาษาคน พร้อมกราฟและข้อเสนอว่าควรทำอะไรต่อ ถ้าข้อมูลที่มียังไม่พอจะตอบ เราจะบอกตรง ๆ และแนะนำว่าควรเก็บอะไรเพิ่ม</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
+</div>
+
+<div class="end"></div>
+</div>
+
+<div data-view="articles">
+<h1 class="m pt">บทความ</h1>
+<ul class="arts cards" data-posts></ul>
+<div class="end"></div>
+</div>
+
+<style>
+.txt{padding:clamp(40px,5vw,72px) max(var(--x),calc(50% - 390px)) 0;font-size:1.06em;line-height:1.95}
+.txt p{margin-bottom:1.3em}.txt ul{margin-bottom:1.3em}.txt li{padding-left:1.4em;text-indent:-1.4em;margin-bottom:.45em}.txt li::before{content:"–";display:inline-block;width:1.4em;text-indent:0}
+.txt .em{font:700 clamp(23px,2.7vw,32px)/1.5 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.02em;margin-bottom:1em}
+@media(min-width:821px){.txt{padding-inline:calc(var(--x) + 40px + (100% - 2*var(--x) - 40px)/3) var(--x)}.txt>*{max-width:740px}}
+.txt img{display:block;width:100%;height:auto;margin-bottom:1.6em}.txt h1{font-size:clamp(34px,4.2vw,54px);margin-bottom:1em}
+.three section{position:relative}.three h2 button{all:unset;cursor:pointer}.three h2 button::after{content:"";position:absolute;inset:0}
+.three button:focus-visible,.three .open button{color:#ffd447}.three section.open{box-shadow:0 0 0 4px #fff}@media(hover:hover){.three section:hover button{color:#ffd447}}
+.pane{border:2px solid #fff;padding:clamp(24px,3.2vw,46px) clamp(18px,3.2vw,48px);animation:open .2s steps(3,end)}.pane[hidden]{display:none}.pane p{margin:0}
+.pane .lead{font:700 clamp(24px,2.4vw,32px)/1.5 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.02em;max-width:30em;text-wrap:balance}.pane h3{font-weight:600;font-size:19px;color:#b9b9b9}
+.can{margin-top:clamp(28px,3vw,42px)}.can ul{display:grid;gap:24px clamp(36px,5vw,80px);margin-top:12px}.can b{display:block;font:700 25px/1.5 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.015em}
+.how{display:grid;gap:26px clamp(36px,5vw,80px);margin-top:clamp(28px,3vw,42px);padding-top:clamp(24px,2.6vw,36px);border-top:2px solid #444}
+.go{justify-self:start;background:#fff;color:#000;border:2px solid #fff;padding:12px 26px;font:700 24px/1.5 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.01em;text-decoration:none}.go:focus-visible{outline-offset:4px}@media(hover:hover){.go:hover{background:#ffd447;border-color:#ffd447}}@media(max-width:480px){.go{justify-self:stretch;text-align:center}}
+@media(min-width:760px){.three>section{grid-row:1}.pane{grid-column:1/-1;grid-row:2}.can ul{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:minmax(0,1fr) auto;align-items:center}.how p{max-width:36em}}
+@media(prefers-reduced-motion:reduce){.pane{animation:none}}
+.who{display:none}
+@media(min-width:821px){article[data-view]{position:relative}.who{display:block;position:absolute;left:var(--x);width:calc((100% - 2*var(--x) - 40px)/3);top:calc(clamp(40px,5vw,72px) + 10px);bottom:clamp(56px,7vw,96px)}.who div{position:sticky;top:40px;max-width:290px}
+.who img{display:block;width:150px;height:150px;border-radius:50%;box-shadow:0 0 0 2px #fff;margin:2px 0 22px 2px}.who b{display:block;font:700 26px/1.4 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.015em}.who p{margin-top:6px;font-size:18px;line-height:1.75;color:#b9b9b9}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.cards:has(li:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.arts.cards li{position:relative;margin:0;border:2px solid #fff;display:flex;flex-direction:column}.cards li>div{flex:1}.cards img{display:block;width:100%;height:auto;border-bottom:2px solid #fff}.cards li>div{padding:22px clamp(16px,1.9vw,28px) 28px}
+.arts.cards .tags{padding:0;display:flex;flex-wrap:wrap;gap:8px}.tags span{border:2px solid #6b6b6b;padding:1px 12px;font-size:17px;line-height:1.7}.cards h2{margin-top:14px}
+.cards .pick{position:static;display:block;padding-left:0;font-size:clamp(25px,2.3vw,32px);text-wrap:balance}.cards .pick::before{content:none}.cards .pick::after{content:"";position:absolute;inset:0}
+.cards .pick:focus-visible{color:#ffd447}@media(hover:hover){.cards li:hover .pick{color:#ffd447}}
+@media(max-width:1000px){.cards:has(li:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.cards.cards.cards{grid-template-columns:minmax(0,1fr)}}
+.me{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px clamp(36px,5vw,80px);align-items:center;padding:clamp(36px,4.4vw,60px) var(--x) 0}.me h1{font-size:clamp(36px,4.8vw,68px)}.me .intro{margin-top:22px;max-width:32em}.me img{display:block;width:100%;height:auto;border:2px solid #fff}
+.cv2{padding:0 var(--x)}.cv2 h2{font-weight:600;font-size:19px;color:#b9b9b9;border-top:2px solid #444;margin-top:clamp(36px,4vw,54px);padding-top:22px}.cv2 ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px clamp(36px,5vw,80px);margin-top:12px}.cv2 b{display:block;font:700 25px/1.45 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.015em}.cv2 span{color:#b9b9b9}.cv2 p{margin-top:4px;text-wrap:pretty}.cv2 li:only-child{grid-column:1/-1}
+@media(max-width:759px){.me,.cv2 ul{grid-template-columns:minmax(0,1fr)}.me img{max-width:420px}}
+/* fit to the screen: content keeps one comfortable width; big monitors scale everything up together, short laptop screens tighten so the main thing shows without scrolling */
+@media(min-width:1700px) and (min-height:820px){:root{--z:1.12}}@media(min-width:1900px) and (min-height:880px){:root{--z:1.2}}@media(min-width:2300px) and (min-height:1100px){:root{--z:1.35}}@media(min-width:2500px) and (min-height:1200px){:root{--z:1.45}}@media(min-width:3400px) and (min-height:1700px){:root{--z:2.1}}
+@media(min-width:1100px){.top h1{font-size:clamp(50px,8.1vw,112px)}}
+@media(min-width:760px){.me img{width:min(100%,48vh);justify-self:end}.txt img{width:min(100%,92vh)}}
+@media(min-width:1000px) and (max-height:800px),(min-width:1700px) and (max-height:1050px){nav{padding-block:2px}.top{padding-block:14px 18px}.top h1{font-size:clamp(50px,7vw,92px);line-height:1.15}.three h2{font-size:clamp(38px,3.9vw,52px)}.three section>div{padding-block:12px 18px}.pt{padding-top:26px}.m,.me h1,.txt h1{font-size:clamp(34px,3.7vw,50px)}.arts,.crs{padding-top:22px}.me,.txt{padding-top:30px}.who{top:38px}.cards li>div{padding-block:16px 20px}.cards h2{margin-top:8px}.cards .pick{font-size:26px}.crs section{padding-block:20px 24px}.cv2 h2{margin-top:32px}.end{height:34px}footer{padding-block:7px}}
+@media(max-width:759px){.pt,.me,.txt{padding-top:30px}.arts,.crs{padding-top:24px}.me{gap:24px}.me img{width:min(68%,280px)}.end{height:48px}}
+</style>
+<article data-view="oee-data"><div class="txt"><h1 class="m">ความยากของ OEE <span class="nb">อยู่ที่การสร้างข้อมูล</span></h1>
+  <img src="img/a-oee.png" width="1200" height="800" alt="ศาสตราจารย์ถือสมุดจดข้างเครื่องจักรที่หลับอยู่ กล่องข้อความถามว่าเครื่องหยุดไปแป๊บนึง จะจดไหม ลูกศรอยู่ที่ NO">
+  <p>ผมเคยซื้อสมุดมาเล่มนึง ไว้บันทึกผลการทดสอบทางวิศวกรรมที่ต้องทำซ้ำหลาย ๆ ครั้ง แต่เพราะตอนนั้นยังทำแล็บมาไม่มาก แม้จะคิดไว้ก่อนแล้วว่าต้องเก็บตัวแปรอะไรบ้าง แต่สิ่งที่ไม่ได้คิดเลยคือ ถ้าการทดสอบผิดพลาดกลางทางเราจะยังจับเวลาต่อไหม ถ้ามันแสดงพฤติกรรมที่ไม่เคยเห็นมาก่อนเราจะจดยังไง สุดท้ายนอกจากวิดีโอที่ record ไว้ ผลที่ผมจดมือมาแทบไม่มีประโยชน์อะไรเลย</p>
+  <p>เรื่องทำนองเดียวกันเกิดขึ้นกับเครื่องจักรในโรงงานเช่นกัน</p>
+  <p>ในทางวิศวกรรมอุตสาหการ เรามี concept ที่เรียกว่า OEE (Overall Equipment Effectiveness) ไอเดียคือการวัดประสิทธิผลโดยรวมของเครื่องจักรออกมาเป็นตัวเลขเพียงตัวเดียว สูตรของมันเรียบง่ายมาก</p>
+  <p class="em">OEE = ความพร้อมใช้งาน × ประสิทธิภาพ × คุณภาพ</p>
+  <ul><li>สมมติว่าเครื่องจักรควรทำงานได้ 10 ชั่วโมง แต่ทำงานจริงแค่ 8 ชั่วโมง ความพร้อมใช้งานคือ 80%</li>
+  <li>ควรผลิตได้ 100 ชิ้นต่อชั่วโมง แต่ผลิตได้จริงเพียง 70 ชิ้น ประสิทธิภาพคือ 70%</li>
+  <li>ทุก 100 ชิ้นที่ผลิตออกมา เป็น defects ไป 2 ชิ้น คุณภาพคือ 98%</li></ul>
+  <p>เมื่อนำมาคูณกัน (0.80 × 0.70 × 0.98) ก็จะได้ OEE ประมาณ 55%</p>
+  <p>จะเห็นว่าการคำนวณเป็นแค่การบวกลบคูณหารธรรมดา ความยากในทางปฏิบัติของ OEE อยู่ที่การสร้างข้อมูลต่างหาก เพราะการจดด้วยมือมักจะมีปัญหาอย่าง "อ๊ะ เครื่องจักรปิดไปแป๊บเดียวเอง แค่นี้เราควรจะจดมั้ยนะ (ไม่จดละกัน)"</p>
+  <p>ปัจจุบันหลายโรงงานจึงใช้ sensor นับแทน แต่ก่อนจะติดตั้ง เราก็ต้องตกลงร่วมกันก่อนอยู่ดี เช่น</p>
+  <ul><li>ช่วงเวลาไหนเป็นเวลาหยุดตามแผนที่ไม่ต้องเอามาคำนวณ</li>
+  <li>เส้นแบ่งระหว่าง minor stop กับ breakdown คือกี่นาที</li>
+  <li>ตัวเลขเท่าไหร่ถึงจะจัดชิ้นงานเป็น defects</li>
+  <li>เครื่องจักรแต่ละรุ่นมี ideal cycle time เท่าไหร่</li></ul>
+  <p>เมื่อตกลงเรื่องพวกนี้แล้ว จึงเริ่มลองติดตั้งกับเครื่องจักรหรือไลน์ผลิตซักอันนึงก่อน เพื่อดูว่าข้อมูลที่ได้ช่วยให้เราหา root cause จน OEE เพิ่มขึ้นได้จริงไหม ถ้าได้จริงจึงค่อยขยายผลไปใช้ในไลน์อื่น</p>
+  <a class="t pick sel" href="#noodle">แนะนำเพจ Factory Physics</a></div><div class="end"></div></article>
+<article data-view="noodle"><div class="txt"><h1 class="m">แนะนำเพจ <span class="nb">Factory Physics</span></h1>
+  <img src="img/a-book.webp" width="1200" height="800" alt="ศาสตราจารย์ถือตำรา Factory Physics ของ Hopp และ Spearman กล่องข้อความบอกว่าตำรานี้รู้ว่าทำไมงานถึงติด และมันหนักมาก">
+  <p>สวัสดีครับ ผมเป็นคนดูแลเพจนี้ แม้วิศวกรรมอุตสาหการ (Industrial Engineering หรือ IE) จะไม่ใช่สาขาหลักที่ผมเรียนที่มหาลัย (ผมเรียนปริญญาตรีสาขาฟิสิกส์ + คอม) แต่ผมก็ศึกษาความรู้สายนี้ทั้งจากคนทำงานจริงและตำรา</p>
+  <p>จุดมุ่งหมายหลักของเพจนี้คือการแบ่งปันสิ่งที่ผมได้เรียนรู้ และเป็นการเตรียมตัวเองให้พร้อมไปด้วย เพื่อวันหนึ่งมีโอกาสได้มีส่วนร่วมในการบริหารจัดการโรงงาน จะได้ทำหน้าที่ของตัวเองได้อย่างดี</p>
+  <p>ผมตั้งชื่อเพจว่า Factory Physics ตามตำราของ Wallace J. Hopp และ Mark L. Spearman ซึ่งว่าด้วยการไหลของงานเป็นหลัก (เพจนี้ไม่ได้เกี่ยวข้องกับผู้เขียนครับ) แต่จะพูดถึงเรื่องอื่น ๆ ใน IE ให้กว้างกว่านั้นด้วย เช่น lean six sigma, statistical process control, engineering economics, operations research, ... รวมถึง gap การใช้งาน AI ที่ผมคิดว่าน่าสนใจสำหรับโรงงาน</p>
+  <p>แล้ว IE คืออะไร ผมขอเล่าผ่านร้านก๋วยเตี๋ยวครับ</p>
+  <p>สมมติร้านหนึ่งลวกเส้นได้ชั่วโมงละ 30 ชาม อยู่มาวันนึง เจ้าของจ้างคนรับออเดอร์เพิ่ม จนรับได้ชั่วโมงละ 60 ชาม แต่ในชั่วโมงเดียวกันนั้นก็ยังลวกได้แค่ 30 อยู่ดี 60 - 30 = 30 ที่เหลือก็เลยกลายเป็นคนนั่งรอซะไป</p>
+  <p>นี่คือตัวอย่างของการปรับให้ดีขึ้นเฉพาะจุด ซึ่งไม่ได้แปลว่าทั้งระบบจะดีขึ้นเสมอไป และหน้าที่หนึ่งของ IE ก็คือการมองหาว่าควรปรับตรงไหน ทั้งระบบถึงจะดีขึ้นจริง</p>
+  <p>หลายครั้งสายนี้ถูกมองว่าไม่ใช่วิศวกรรมจริง ๆ เพราะเป็นกึ่งวิศวะกึ่งบริหาร เน้นไปที่การ "ทำให้ทั้งระบบส่งมอบสิ่งที่ลูกค้าต้องการ โดยใช้ทรัพยากรให้คุ้มที่สุด" แต่ปัญหาในไลน์การผลิตจริงซับซ้อนกว่า 60 - 30 = 30 มาก จึงจำเป็นต้องมีคนที่มองภาพรวมให้ขาดเป็นหน้าที่หลัก</p>
+  <p>และนั่นคือเรื่องที่ผมอยากเล่าในเพจนี้ครับ</p>
+  <a class="t pick sel" href="#oee-data">อ่านต่อเรื่อง OEE</a></div><div class="end"></div></article>
+
+<div data-view="courses">
+<div class="pt"><h1 class="m">คอร์สเรียน<span class="nb">สำหรับวิศวกรโรงงาน</span></h1></div>
+<div class="crs">
+<section><h2><button type="button">Design of Experiments</button></h2><div><p>ลองปรับหลายอย่างพร้อมกันอย่างมีแผน ใช้น้อยรอบแต่รู้ว่าอะไรมีผลจริง</p><p class="soon" role="status"></p></div></section>
+<section><h2><button type="button">Excel Statistics</button></h2><div><p>แยกให้ออกว่าผิดปกติจริง หรือแค่แกว่งตามปกติ</p><p class="soon" role="status"></p></div></section>
+<section><h2><button type="button">Production Dashboard</button></h2><div><p>ออกแบบหน้าจอที่ดูแล้วรู้ว่างานติดตรงไหน และต้องแก้อะไรก่อน</p><p class="soon" role="status"></p></div></section>
+<section><h2><button type="button">Production Optimization</button></h2><div><p>จัดคน เครื่อง และแผนผลิตให้ได้งานมากที่สุด ภายใต้ข้อจำกัดที่มี</p><p class="soon" role="status"></p></div></section>
+</div>
+
+<div class="end"></div>
+</div>
+<div data-view="about"><div class="me">
+<div><h1 class="m"><span class="nb">ธรรศวริทย์</span> <span class="nb">เครือคล้าย (นท)</span></h1>
+<p class="intro">ผมเรียนฟิสิกส์และคอมพิวเตอร์ที่จุฬาฯ ทำงานด้านข้อมูลและ AI และอยากใช้ความถนัดนี้ในการแก้ปัญหาในโรงงานครับ</p></div>
+<img src="img/note-5.webp" width="792" height="792" alt="นทยิ้มมองกล้อง ใส่แว่นและแจ็กเก็ตสีดำ"></div>
+<div class="cv2"><h2>ประสบการณ์</h2><ul>
+<li><b>Data &amp; AI Engineer (Freelance)</b><span>Bangkok Metropolitan Administration (2026)</span><p>นำทีมพัฒนา web app และระบบ AI ใช้แนวคิดวิศวกรรมอุตสาหการปรับปรุงกระบวนการทั้ง 50 เขตของกรุงเทพฯ</p></li>
+<li><b>Founder &amp; Data Scientist</b><span>Quantitative Finance Club, Chulalongkorn University (2024-Present)</span><p>จัดอบรมกว่า 20 ครั้ง วิเคราะห์ข้อมูลการเงินด้วย AI และชนะรางวัลจาก London Stock Exchange Group</p></li>
+<li><b>Data Analyst</b><span>TEDxBangkok (2024-2025)</span><p>สร้าง dashboard วิเคราะห์ข้อมูลทางสถิติ และทำรายงานประเมินผลกิจกรรมของ TED ทั่วประเทศไทย</p></li>
+<li><b>Simulation Engineer</b><span>SPACE AC Institute of Technology (2021-2022)</span><p>จำลองวิถีจรวดด้วยคอมพิวเตอร์ และชนะเลิศการแข่งขันสร้างดาวเทียมของ American Astronautical Society</p></li></ul>
+<h2>การศึกษา</h2><ul><li><b>B.Sc. in Physics, Minor in Computer Science</b><span>Chulalongkorn University (In progress)</span></li></ul></div>
+<div class="end"></div></div>
+</main>
+<footer><b>ติดต่อ</b><a class="pick" href="mailto:note.varit@gmail.com" target="_blank" rel="noopener">อีเมล</a><a class="pick" href="https://www.facebook.com/profile.php?id=61597928173389" target="_blank" rel="noopener">เพจ Facebook</a></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
+const posts=[['oee-data','ความยากของ OEE อยู่ที่การสร้างข้อมูล','a-oee.png',['OEE','การเก็บข้อมูล']],['noodle','แนะนำเพจ Factory Physics','a-book.webp',['แนะนำเพจ','Industrial Engineering']]];
+all('[data-posts]').forEach(e=>e.innerHTML=posts.map(p=>`<li><img src="img/${p[2]}" width="1200" height="800" alt=""><div><p class="tags">${p[3].map(t=>`<span>${t}</span>`).join('')}</p><h2><a class="t pick" href="#${p[0]}">${p[1]}</a></h2></div></li>`).join(''));
+
+/* who writes this: sits in the left column of every article and service page on wide screens */
+all('article[data-view]').forEach(a=>a.insertAdjacentHTML('afterbegin','<aside class="who"><div><img src="img/profile-2.webp" width="150" height="150" alt=""><b>Factory Physics</b><p>แชร์ความรู้วิศวกรรมอุตสาหการและ data analysis ให้คนทำงานในโรงงาน รับสอน ออกแบบ software และวิเคราะห์ข้อมูล</p></div></aside>'));
+const views=all('[data-view]');
+function route(first){
+  const id=location.hash.slice(1),v=views.find(x=>x.dataset.view===id)||views[0],n=v.dataset.view,sec=posts.some(p=>p[0]===n)?'articles':n;
+  views.forEach(x=>x.classList.toggle('show',x===v));
+  all('[data-nav]').forEach(a=>a.dataset.nav===sec?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(first!==true)scrollTo(0,0);
+}
+addEventListener('hashchange',route);route(true);
+
+/* one menu cursor: jumps to the tab under the mouse, rests on the current page */
+const nav=document.querySelector('nav'),cur=$('cur');
+function point(a){
+  a=a||nav.querySelector('[aria-current]');if(!a)return;
+  const small=matchMedia('(max-width:480px)').matches;
+  cur.style.transform=small?`translate(${a.offsetLeft+a.offsetWidth/2-7}px,${a.offsetTop+a.offsetHeight-14}px)`:`translate(${a.offsetLeft}px,${a.offsetTop+a.offsetHeight/2-8}px)`;
+}
+nav.querySelectorAll('a').forEach(a=>{a.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&point(a));a.addEventListener('focus',()=>point(a))});
+nav.addEventListener('pointerleave',()=>point());nav.addEventListener('focusout',()=>point());
+addEventListener('hashchange',()=>point());addEventListener('resize',()=>point());document.fonts?.ready.then(()=>point());point();
+all('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();$('contact').scrollIntoView()});
+
+/* list menus: one item is always selected; the arrow keys move it, like a game menu */
+all('.arts:not(.cv)').forEach(u=>{const it=[...u.querySelectorAll('.pick')],sel=a=>it.forEach(x=>x.classList.toggle('sel',x===a));sel(it[0]);it.forEach(a=>{a.addEventListener('pointerenter',()=>sel(a));a.addEventListener('focus',()=>sel(a))})});
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||e.target.closest?.('input'))return;
+  const d={ArrowLeft:-1,ArrowRight:1}[e.key],v={ArrowUp:-1,ArrowDown:1}[e.key],mod=(n,m)=>(n+m)%m;
+  if(d){const t=[...nav.querySelectorAll('a')],i=t.findIndex(a=>a.hasAttribute('aria-current'));location.hash=t[mod(i+d,t.length)].hash;e.preventDefault()}
+  const l=document.querySelector('.show .arts:not(.cv)');
+  if(v&&l){const it=[...l.querySelectorAll('.pick')],i=it.findIndex(a=>a.classList.contains('sel'));it[mod(i+v,it.length)].focus();e.preventDefault()}
+});
+/* services: a box opens its details below the row (below the box itself on a phone); one at a time */
+const svc=all('.three>section');
+const openService=s=>svc.forEach(x=>{const o=x===s&&!x.classList.contains('open'),b=x.querySelector('button'),p=$(b.getAttribute('aria-controls'));
+  x.classList.toggle('open',o);b.setAttribute('aria-expanded',o);p.hidden=!o});
+svc.forEach(s=>s.querySelector('button').onclick=()=>{openService(s);if(!s.classList.contains('open'))return;
+  const low=s.nextElementSibling.getBoundingClientRect().bottom-innerHeight+24,room=s.getBoundingClientRect().top-24,y=Math.min(low,room);
+  if(y>0||room<0)scrollBy({top:room<0?room:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+addEventListener('keydown',e=>{if(e.key==='Escape')openService()});addEventListener('hashchange',()=>openService());
+/* courses: the box under the mouse is selected; clicking one says it is coming soon */
+const crs=all('.crs section');let typing;
+const pickCourse=s=>{clearInterval(typing);crs.forEach(x=>{const o=x===s&&!x.classList.contains('open');x.classList.toggle('open',o);x.querySelector('.soon').textContent='';if(!o)return;
+  const m='* Coming soon',p=x.querySelector('.soon');let i=2;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){p.textContent=m;return}
+  typing=setInterval(()=>{p.textContent=m.slice(0,++i);if(i>=m.length)clearInterval(typing)},35)})};
+crs.forEach(s=>{s.onclick=()=>pickCourse(s);
+  s.addEventListener('pointerenter',e=>e.pointerType==='mouse'&&s.classList.add('on'));s.addEventListener('pointerleave',()=>s.classList.remove('on'))});
+addEventListener('hashchange',()=>pickCourse());
+/* the opening line types itself out once; click anywhere to skip */
+const line=document.querySelector('.top p');
+if(views[0].classList.contains('show')&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&self.Intl?.Segmenter){
+  const full=line.textContent,g=[...new Intl.Segmenter('th').segment(full)].map(x=>x.segment),rest=document.createElement('span');let i=0;
+  rest.className='wait';
+  const put=()=>{line.textContent=g.slice(0,i).join('');rest.textContent=g.slice(i).join('');line.append(rest)};
+  const end=()=>{clearInterval(t);line.textContent=full;removeEventListener('pointerdown',end)};
+  const t=setInterval(()=>{i+=2;i>=g.length?end():put()},32);addEventListener('pointerdown',end);put();
+}
+
+}
+</script>
+
+</body>
+</html>
