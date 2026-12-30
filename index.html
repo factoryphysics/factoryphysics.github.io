@@ -17,7 +17,7 @@
 <style>
 /* All black, like the pixel scenes, so pictures and page are one surface. White line boxes come from the dialogue boxes in the art; yellow lives in the pictures and in the menu cursor, which is the one from the art. */
 :root{--z:1;--x:max(clamp(20px,4vw,64px),calc(50% - min(640px,max(520px,88vh))))}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#000;color:#fff;color-scheme:dark;font:400 21px/1.75 "IBM Plex Sans Thai Looped","Noto Sans Thai",sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul,ol{margin:0;padding:0;font:inherit}ul,ol{list-style:none}
 a{color:inherit;text-decoration-thickness:2px;text-underline-offset:.28em}
@@ -65,13 +65,6 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
 <div data-view="home" class="show">
 <section class="b top"><h1 class="xl nb">Factory Physics</h1><p>เราแชร์ความรู้ทางวิศวกรรมอุตสาหการ และ data analysis เพื่อให้การทำงานในโรงงานของทุกคนมีประสิทธิภาพสูงสุด</p></section>
 <div class="three">
-<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-teach.png"><img src="img/s-teach.gif" width="1200" height="544" alt="ศาสตราจารย์ข้างกระดานกราฟพาเรโต แท่งสูงสุดเป็นสีเหลือง"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-teach">รับสอน</button></h2><p>สถิติ และการวิเคราะห์ข้อมูล</p></div></section>
-<div class="pane" id="p-teach" role="region" aria-label="รับสอน" hidden><p class="lead">สอนทีมในโรงงานให้อ่านข้อมูลของตัวเองออก และใช้มัน<span class="nb">ตัดสินใจได้เอง</span> โดยไม่ต้องรอคนมาวิเคราะห์ให้ทุกครั้ง</p>
-  <div class="can"><h3>สอนเรื่องอะไรได้บ้าง</h3><ul><li><b>Basic Data Analytics</b>จัดข้อมูลให้พร้อมใช้ สรุปเป็นตัวเลขที่ตอบคำถามได้ และรู้ว่าควรดูตรงไหนต่อ</li>
-  <li><b>สถิติด้วย Excel</b>แยกให้ออกว่าตัวเลขที่เปลี่ยนไปผิดปกติจริง หรือแค่แกว่งตามปกติ</li>
-  <li><b>Data Visualization</b>เลือกกราฟให้ตรงกับสิ่งที่อยากบอก ให้คนดูเข้าใจได้ทันที</li>
-  <li><b>Dashboard</b>เลือกตัวเลขที่ควรอยู่บนหน้าจอ และวางให้คนหน้างานดูแล้วเข้าใจ</li></ul></div>
-  <div class="how"><div><h3>สอนแบบไหน</h3><p>ปรับเนื้อหาตามพื้นฐานของคนเรียนและปัญหาที่เจออยู่ ถ้ามีข้อมูลของโรงงานที่เอามาใช้ได้ เราจะใช้ข้อมูลนั้นเป็นตัวอย่างในห้องเรียน คนเรียนจะได้เอากลับไปทำต่อได้เลย</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
 <section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-design.png"><img src="img/s-design.gif" width="1200" height="544" alt="หน้าจอที่ต่อสายอ่านข้อมูลจากเครื่องจักร"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-design">รับออกแบบ</button></h2><p>software ที่ใช้ในโรงงาน</p></div></section>
 <div class="pane" id="p-design" role="region" aria-label="รับออกแบบ" hidden><p class="lead">ออกแบบและพัฒนาโปรแกรมให้ตรงกับวิธีทำงานจริงของโรงงาน สำหรับงานที่ยังจดใส่กระดาษ หรืองานที่ Excel เริ่มเอาไม่อยู่</p>
   <div class="can"><h3>ทำอะไรได้บ้าง</h3><ul><li><b>ระบบบันทึกข้อมูลหน้างาน</b>แทนการจดด้วยมือ เช่น เวลาเครื่องหยุด สาเหตุ จำนวนผลิต และของเสีย</li>
@@ -87,6 +80,13 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
   <li><b>อะไรทำให้ของเสียเยอะ</b>เทียบระหว่างเครื่อง วัตถุดิบ ค่าที่ตั้ง หรือช่วงเวลา</li>
   <li><b>งานไปติดอยู่ตรงไหน</b>หาคอขวด และดูว่าปรับจุดไหนแล้วทั้งระบบถึงจะดีขึ้น</li></ul></div>
   <div class="how"><div><h3>จะได้อะไรกลับไป</h3><p>รายงานสรุปเป็นภาษาคน พร้อมกราฟและข้อเสนอว่าควรทำอะไรต่อ ถ้าข้อมูลที่มียังไม่พอจะตอบ เราจะบอกตรง ๆ และแนะนำว่าควรเก็บอะไรเพิ่ม</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
+<section><picture><source media="(prefers-reduced-motion: reduce)" srcset="img/s-teach.png"><img src="img/s-teach.gif" width="1200" height="544" alt="ศาสตราจารย์ข้างกระดานกราฟพาเรโต แท่งสูงสุดเป็นสีเหลือง"></picture><div><h2><button type="button" aria-expanded="false" aria-controls="p-teach">รับสอน</button></h2><p>สถิติ และการวิเคราะห์ข้อมูล</p></div></section>
+<div class="pane" id="p-teach" role="region" aria-label="รับสอน" hidden><p class="lead">สอนทีมในโรงงานให้อ่านข้อมูลของตัวเองออก และใช้มัน<span class="nb">ตัดสินใจได้เอง</span> โดยไม่ต้องรอคนมาวิเคราะห์ให้ทุกครั้ง</p>
+  <div class="can"><h3>สอนเรื่องอะไรได้บ้าง</h3><ul><li><b>Basic Data Analytics</b>จัดข้อมูลให้พร้อมใช้ สรุปเป็นตัวเลขที่ตอบคำถามได้ และรู้ว่าควรดูตรงไหนต่อ</li>
+  <li><b>สถิติด้วย Excel</b>แยกให้ออกว่าตัวเลขที่เปลี่ยนไปผิดปกติจริง หรือแค่แกว่งตามปกติ</li>
+  <li><b>Data Visualization</b>เลือกกราฟให้ตรงกับสิ่งที่อยากบอก ให้คนดูเข้าใจได้ทันที</li>
+  <li><b>Dashboard</b>เลือกตัวเลขที่ควรอยู่บนหน้าจอ และวางให้คนหน้างานดูแล้วเข้าใจ</li></ul></div>
+  <div class="how"><div><h3>สอนแบบไหน</h3><p>ปรับเนื้อหาตามพื้นฐานของคนเรียนและปัญหาที่เจออยู่ ถ้ามีข้อมูลของโรงงานที่เอามาใช้ได้ เราจะใช้ข้อมูลนั้นเป็นตัวอย่างในห้องเรียน คนเรียนจะได้เอากลับไปทำต่อได้เลย</p></div><a class="go" href="https://m.me/61597928173389" target="_blank" rel="noopener">ทักคุยใน Messenger</a></div></div>
 </div>
 
 <div class="end"></div>
@@ -131,6 +131,8 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
 @media(min-width:760px){.me img{width:min(100%,48vh);justify-self:end}.txt img{width:min(100%,92vh)}}
 @media(min-width:1000px) and (max-height:800px),(min-width:1700px) and (max-height:1050px){nav{padding-block:2px}.top{padding-block:14px 18px}.top h1{font-size:clamp(50px,7vw,92px);line-height:1.15}.three h2{font-size:clamp(38px,3.9vw,52px)}.three section>div{padding-block:12px 18px}.pt{padding-top:26px}.m,.me h1,.txt h1{font-size:clamp(34px,3.7vw,50px)}.arts,.crs{padding-top:22px}.me,.txt{padding-top:30px}.who{top:38px}.cards li>div{padding-block:16px 20px}.cards h2{margin-top:8px}.cards .pick{font-size:26px}.crs section{padding-block:20px 24px}.cv2 h2{margin-top:32px}.end{height:34px}footer{padding-block:7px}}
 @media(max-width:759px){.pt,.me,.txt{padding-top:30px}.arts,.crs{padding-top:24px}.me{gap:24px}.me img{width:min(68%,280px)}.end{height:48px}}
+/* phones: a tap shows as the same yellow the mouse gets, instead of the browser's blue flash */
+@media(hover:none){.three section:active button,.cards li:active .pick,.crs section:active button{color:#ffd447}footer .pick:active::before{background:#ffd447}.go:active{background:#ffd447;border-color:#ffd447}nav a:active{color:#fff}}
 </style>
 <article data-view="oee-data"><div class="txt"><h1 class="m">ความยากของ OEE <span class="nb">อยู่ที่การสร้างข้อมูล</span></h1>
   <img src="img/a-oee.png" width="1200" height="800" alt="ศาสตราจารย์ถือสมุดจดข้างเครื่องจักรที่หลับอยู่ กล่องข้อความถามว่าเครื่องหยุดไปแป๊บนึง จะจดไหม ลูกศรอยู่ที่ NO">
