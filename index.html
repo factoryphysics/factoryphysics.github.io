@@ -100,7 +100,7 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
 
 <style>
 .txt{padding:clamp(40px,5vw,72px) max(var(--x),calc(50% - 390px)) 0;font-size:1.06em;line-height:1.95}
-.txt p{margin-bottom:1.3em}.txt ul{margin-bottom:1.3em}.txt li{padding-left:1.4em;text-indent:-1.4em;margin-bottom:.45em}.txt li::before{content:"–";display:inline-block;width:1.4em;text-indent:0}
+.txt p{margin-bottom:1.3em}.txt blockquote{margin:0 0 1.3em;border-left:4px solid #fff;padding-left:clamp(18px,2vw,28px)}.txt blockquote p:last-child{margin-bottom:0}.txt ul{margin-bottom:1.3em}.txt li{padding-left:1.4em;text-indent:-1.4em;margin-bottom:.45em}.txt li::before{content:"–";display:inline-block;width:1.4em;text-indent:0}
 .txt .em{font:700 clamp(23px,2.7vw,32px)/1.5 Anuphan,"Noto Sans Thai",sans-serif;letter-spacing:-.02em;margin-bottom:1em}
 @media(min-width:821px){.txt{padding-inline:calc(var(--x) + 40px + (100% - 2*var(--x) - 40px)/3) var(--x)}.txt>*{max-width:740px}}
 .txt img{display:block;width:100%;height:auto;margin-bottom:1.6em}.txt h1{font-size:clamp(34px,4.2vw,54px);margin-bottom:1em}
@@ -162,6 +162,25 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
   <p>นี่คือตัวอย่างของการปรับให้ดีขึ้นเฉพาะจุด ซึ่งไม่ได้แปลว่าทั้งระบบจะดีขึ้นเสมอไป และหน้าที่หนึ่งของ IE ก็คือการมองหาว่าควรปรับตรงไหน ทั้งระบบถึงจะดีขึ้นจริง</p>
   <p>หลายครั้งสายนี้ถูกมองว่าไม่ใช่วิศวกรรมจริง ๆ เพราะเป็นกึ่งวิศวะกึ่งบริหาร เน้นไปที่การ "ทำให้ทั้งระบบส่งมอบสิ่งที่ลูกค้าต้องการ โดยใช้ทรัพยากรให้คุ้มที่สุด" แต่ปัญหาในไลน์การผลิตจริงซับซ้อนกว่า 60 - 30 = 30 มาก จึงจำเป็นต้องมีคนที่มองภาพรวมให้ขาดเป็นหน้าที่หลัก</p>
   <p>และนั่นคือเรื่องที่ผมอยากเล่าในเพจนี้ครับ</p>
+  <a class="t pick sel" href="#toc">อ่านต่อเรื่องคอขวด</a></div><div class="end"></div></article>
+<article data-view="toc"><div class="txt"><h1 class="m"><span class="nb">เด็กประถมก็รู้ว่า</span> <span class="nb">"คอขวด" คืออะไร</span> <span class="nb">แล้วทำไมต้องมี</span> <span class="nb">Theory of Constraints</span></h1>
+  <img src="img/a-toc.png" width="1200" height="800" alt="เครื่องจักร C เหงื่อตกอยู่ใต้โคมไฟห้องสอบสวน ตรงข้ามศาสตราจารย์ กล่องข้อความบอกว่า คุณคือคอขวดของผม และ C ไม่เคยรู้ตัว">
+  <p>ผมเคยได้ยินว่า Theory of Constraints (TOC) เป็นทฤษฎีเกี่ยวกับคอขวด ตอนที่ยังไม่ได้ทำความเข้าใจก็สงสัยมากว่า คอขวดคือจุดที่จำกัดความเร็วของ process เรื่องแค่นี้เด็กประถมก็รู้ไหม ต้องตั้งเป็นทฤษฎีด้วยหรือ</p>
+  <p>แต่นอกจากสาย continuous improvement ผมก็เริ่มได้ยินคนพูดถึงมันมากขึ้นเรื่อย ๆ โดยเฉพาะ software engineer และแม้แต่สาย production (manual พนักงานของ MrBeast ที่เคยหลุดมา ก็แนะนำให้อ่าน The Goal ต้นทางของ TOC) เลยอยากรู้ว่ามันมีอะไร</p>
+  <p>คอนเซปต์ของ TOC คือ สมมติไลน์ผลิตเป็นแบบนี้ เลขในวงเล็บคือจำนวนชิ้นที่ทำได้ต่อชั่วโมง:</p>
+  <p class="em">A (100) &gt; B (80) &gt; C (50) &gt; D (90)</p>
+  <p>จะเห็นว่าคอขวดของไลน์ผลิตนี้อยู่ที่ C เพราะต่อให้ A กับ B ผลิตเต็มที่ ของก็จะไปกองอยู่หน้า C ที่ผลิตได้น้อยกว่า (50)</p>
+  <ul><li>ทีนี้สิ่งที่ TOC แนะนำคือก่อนอื่นให้รีดประสิทธิภาพจากคอขวดให้สุด คือดูว่า C เสียเวลาไปกับอะไรที่ลดได้บ้าง เช่น ช่วงพักหรือ setup ก็เข้าไปแก้</li>
+  <li>พอปรับปรุงคอขวดแล้ว ค่อยปรับทั้งระบบให้เดินตามจังหวะคอขวด ในที่นี้คือให้ A กับ B ไม่ต้องผลิตเกินที่ C รับไหว (เพราะผลิตเกินมาก็จะไปกองทิ้งไว้เป็นความสูญเปล่าอยู่ดี)</li>
+  <li>ถ้ายังไม่พอขาย ค่อยใช้เงินแก้ปัญหา เช่น อาจจะซื้อเครื่องจักรเพิ่ม</li>
+  <li>พอแก้แล้วคอขวดอาจย้ายที่ ก็หาใหม่แล้ววนลูป</li></ul>
+  <p>ก็คือถ้า Pareto คือการมองปัญหาเป็นรายการสาเหตุที่เอามาบวกกัน แล้วเรียงจากมากไปน้อยหา 80/20, TOC ก็คือการมองระบบเป็นโซ่ที่แต่ละขั้นต่อกัน หาว่าขั้นไหนจำกัดทั้งเส้นอยู่ แล้วปรับปรุงระบบให้สอดคล้องกับคอขวดนั้น</p>
+  <p>ด้านล่างเป็นตัวอย่าง practical แปลและตัดบางส่วนมาจาก manual พนักงานใหม่ของ MrBeast นะ (ผมรู้สึกว่าเค้ามอง production house ของตนเองเป็นโรงงาน)</p>
+  <blockquote><p>"ผมรู้ว่าเรื่องคอขวดมันชัดอยู่แล้ว และบางทีจะฟังเหมือนผมกำลังพูดกับเด็กสิบขวบ แต่แค่การไม่เข้าใจเรื่องง่าย ๆ อย่างคอขวดนี่แหละ ที่ทำวิดีโอพังยับมาแล้วเพียบ</p>
+  <p>...อย่าแค่เดินไปบอกว่า 'ผมต้องการ thumbnail เสร็จแล้วบอกด้วย' คนส่วนใหญ่ทำแบบนี้ และมันเป็นเหตุผลหนึ่งที่เราล้มเหลวบ่อยขนาดนี้ ผมอยากให้คุณมองตาเค้าแล้วบอกว่าเค้าคือคอขวด และอธิบายว่าทำไม</p>
+  <p>'ไทเลอร์ คุณคือคอขวดของผม ผมมีเวลา 45 วันที่จะทำวิดีโอนี้ และผมเริ่มงานไม่ได้จนกว่าจะรู้ว่าเนื้อหาคืออะไร ...เราต้องกำหนดวันที่ครีเอทีฟจะเสร็จ'</p>
+  <p>...สมมติว่าตกลงกันว่าจะเสร็จใน 5 วัน คุณไม่มีสิทธิ์ตั้งเตือนไว้อีก 5 วัน แล้วไม่คุยกับเค้าเลย! คุณต้องเช็คกับไทเลอร์ทุกวัน</p>
+  <p>...การโยนคอขวดไปให้คนอื่นแล้วเดินจากไปเฉย ๆ จนกว่าจะเสร็จ คือความขี้เกียจ และเปิดช่องให้เกิดความผิดพลาด"</p></blockquote>
   <a class="t pick sel" href="#oee-data">อ่านต่อเรื่อง OEE</a></div><div class="end"></div></article>
 
 <div data-view="courses">
@@ -192,7 +211,7 @@ footer{border-top:2px solid #fff;padding:16px var(--x);display:flex;flex-wrap:wr
 <script>
 {
 const $=i=>document.getElementById(i),all=s=>[...document.querySelectorAll(s)];
-const posts=[['oee-data','ความยากของ OEE อยู่ที่การสร้างข้อมูล','a-oee.png',['OEE','การเก็บข้อมูล']],['noodle','แนะนำเพจ Factory Physics','a-book.webp',['แนะนำเพจ','Industrial Engineering']]];
+const posts=[['oee-data','ความยากของ OEE อยู่ที่การสร้างข้อมูล','a-oee.png',['OEE','การเก็บข้อมูล']],['noodle','แนะนำเพจ Factory Physics','a-book.webp',['แนะนำเพจ','Industrial Engineering']],['toc','เด็กประถมก็รู้ว่า "คอขวด" คืออะไร แล้วทำไมต้องมี Theory of Constraints','a-toc.png',['Theory of Constraints','คอขวด']]];
 all('[data-posts]').forEach(e=>e.innerHTML=posts.map(p=>`<li><img src="img/${p[2]}" width="1200" height="800" alt=""><div><p class="tags">${p[3].map(t=>`<span>${t}</span>`).join('')}</p><h2><a class="t pick" href="#${p[0]}">${p[1]}</a></h2></div></li>`).join(''));
 
 /* who writes this: sits in the left column of every article and service page on wide screens */
